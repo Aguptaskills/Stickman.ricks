@@ -315,6 +315,14 @@ Proportions of total character height: **head ~25%, body ~30%, legs
   mat karo. Design hamesha original, reference character ki copy nahi
   (baal/topi/kapde apne). Look sheet (6 view: front, 3/4 L/R, side L/R,
   back) user pass kare tabhi sample/video; design badle to sheet dobara.
+- **Wicket/field position (user, 2026-12-26: "wicket ke piche khada
+  hai")**: batsman stumps ke SAAMNE crease par khada hota hai, stumps
+  uske peeche (bowler se door wali taraf), bat stumps ke paas neeche.
+  Bowler dusre sire se, wicket-keeper stumps ke peeche, fielder apni
+  jagah par. Koi bhi khel/scene mein har character ki sahi jagah pehle
+  map par likho (kaun kahan khada, kiski taraf munh), galat jagah =
+  QA fail. Yehi niyam har scene par: darwaza, table, gaadi, dukaan —
+  cheezon ke aage-peeche ka sahi sambandh.
 - **Crowd**: extras matter — 3+ characters on screen often, reactors
   lean/laugh/fall in background. A lone character in empty set = fail.
 
