@@ -260,6 +260,22 @@ Proportions of total character height: **head ~25%, body ~30%, legs
   run-up, haath ka poora ghoomna, release sabse unche point se. Isi
   tarah har action — daudna, kudna, uthana, ladna — asal sharir ki
   harkat se, hawa mein latke pose se nahi. Galat unchai/pose = QA fail.
+- **Left/right side view (user, 2026-12-26: "jab character ki left side
+  se dikhta hai to kaisa dikhta hai ye bhi dekh lo")** — checked reference
+  0:26 / 0:32 / 0:34 and ref2 0:25 / 0:38: side view is a 3/4 cheat, NOT
+  true profile. Head stays round/wide, no nose; both eyes + brows +
+  mouth shift toward the leading/front edge and compress; hair/hat patch
+  sits top-back; black outline thickest on back + bottom curve, thinner
+  on front; body cylinder narrows, costume bands wrap and foreshorten,
+  sash/emblem slide to front edge; near arm from shoulder centre, far
+  arm partly hidden; legs stride front/back. Draw views per character: front, 3/4-left, 3/4-right, side-left,
+  side-right, back. Left and right are mirror cheats (face shifts to
+  leading edge either way, outline thick on back curve) BUT costume
+  asymmetry stays consistent (sash diagonal direction, emblem side,
+  hair part, hat pin) — mirror the pose, not the outfit details.
+  Back view: no face, hair/hat back, costume back bands, outline full
+  contour (reference 0:12 bow). Swap/interpolate by facing; never rotate
+  a front drawing flat. Both side stills checked against reference.
 - **Crowd**: extras matter — 3+ characters on screen often, reactors
   lean/laugh/fall in background. A lone character in empty set = fail.
 
