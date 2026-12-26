@@ -250,6 +250,16 @@ Proportions of total character height: **head ~25%, body ~30%, legs
   Feet stay grounded (contact shadow), flags on poles/ropes, lamps on
   posts/hooks, signs on walls. Floating prop, mid-air spawn, or object
   without support/contact = QA fail, check every still.
+- **Real action mechanics — khel/action jaise asal mein hota hai
+  (user, 2026-12-26: "bat ball kaise khelte hai, jhuke ya phir itni
+  uppar ball aati aur itne uppar bat pakad rakha hai")**: poses follow
+  real body mechanics. Cricket batting: jhuka hua stance (knees bent,
+  lean forward, side-on), bat NEeche zameen/stump ke paas tap-tap, ball
+  par nazar, backlift phir swing; ball tapka kha kar ghutne-kamar ki
+  unchai par aati hai, sir ke upar nahi (jab tak bouncer na ho). Bowling:
+  run-up, haath ka poora ghoomna, release sabse unche point se. Isi
+  tarah har action — daudna, kudna, uthana, ladna — asal sharir ki
+  harkat se, hawa mein latke pose se nahi. Galat unchai/pose = QA fail.
 - **Crowd**: extras matter — 3+ characters on screen often, reactors
   lean/laugh/fall in background. A lone character in empty set = fail.
 
