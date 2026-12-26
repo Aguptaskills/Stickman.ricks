@@ -6,7 +6,8 @@
   (tents/houses, trees, mountains, sky, moon/sun). Parallax between
   layers during camera flight is mandatory.
 - Painted textures (3-5 tones, worn edges), ink outlines on props,
-  bevelled edges, joints/mouldings: 6-10 small details per shot.
+  bevelled edges, joints/mouldings: 12-20 small details per shot (user 2026-12-26:
+  'objects aur background mein bhi detailing aur karo').
   Props are hero objects: oversized, shaded, glossy highlights on
   metal/glass/lacquer (2-5% of pixels near-white shine).
 - **Background objects are DETAILED, never plain colour-filled shapes
@@ -23,6 +24,13 @@
   flat shapes. Reference: 0:02 camp tents+tables+fire, 0:06 city wall,
   0:09 tent interior furniture/rug, 0:35 torches/barrels, 0:44 prop
   cutaway detail.
+- **Detail density (aur detailing)**: har shot mein chhoti cheezon ki
+  bheed — bartan, tokri, rassi, keel, board/sign, kapde latke, diya/lamp,
+  patthar, lakdi ke tukde, paudhe, khidki ke parde, chhat ki tile, deewar
+  ki eent/patthar katarein, zameen par nishan. Background ki har badi
+  satah par texture + 2-3 chhoti cheezein; khaali satah dikhi to detail
+  add karo. Foreground mein 2-3 bade detailed object, midground mein
+  kahani ke prop, background mein poori basti/camp ki gehrai.
 - **Grass / ground like reference (user, 2026-12-26: "grass reference
   jaisi, object waisa, sab kuch waisa")**: foreground grass tufts —
   clusters of thin tapered blades/spikes in 2-3 greens, taller at frame
