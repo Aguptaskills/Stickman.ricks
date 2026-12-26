@@ -41,17 +41,3 @@ continuous camera flight, not cut-cut-cut.
 - **Landing rule**: the big move IS the reveal and lands on the key noun
   of the line. Camera plan is written per line in the shot list before
   rendering: start framing, move type, landing word, end framing.
-
-## 9. Editing / motion layers
-Something moves EVERY frame; something new every ~0.5 s. Stack at least
-4 of these 7 layers in every shot, always A or D, plus F and G:
-A story action on the word, B face (expression/eye darts), C body idle
-(sway, fidget, prop handling), D reactors, E props/FX (sparks, glints,
-smoke, glow, lightning), F living environment, G parallax.
-- Pace by quarter: steady ~5.3 s/shot feel for first 3/4 (composition
-  still changes via camera), final quarter accelerates to ~1.8 s/shot
-  for payoff. 57% of cuts land on a word start.
-- Impacts in 3 tiers: puff + strokes; 1-frame starburst + object shake
-  5 f; one white flash frame per video at climax only.
-- Never repeat/loop/ping-pong frames to fake smoothness or length.
-  Disclose any shortcut in a sample before the user finds it.

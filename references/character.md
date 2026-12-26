@@ -105,5 +105,15 @@ Proportions of total character height: **head ~25%, body ~30%, legs
   kinare ki taraf; paas wali baanh body ke upar se, dusri peeche chhupi;
   hem golai mein ghumti; pair stride mein; kamar ki latki cheez side ke
   hisaab se aage/peeche. Left/right mirror, costume pehchan consistent.
+- **Facing / gaze / perspective (user, 2026-12-26: "jab bat se ball
+  marega to uski back dikhegi na ki wo camera ki taraf dekhega")**:
+  character hamesha action ki taraf munh rakhega, camera ki taraf nahi.
+  Batsman bowler/ball ki taraf dekhega; camera uske peeche-side se aayega
+  to shot marte waqt peeth/3-4 back dikhegi, follow-through mein shareer
+  ghoomega. Nazar ball/prop par, expression side/back view mein bhi
+  padhna chahiye (brow/mouth leading edge par). Camera angle kahani ke
+  perspective se chuno — peeche se, side se, upar se — character ko
+  camera ke liye ghumana galat hai. Har action mein pehle facing likho:
+  kaun kiski taraf dekh raha hai, camera kahan hai.
 - **Crowd**: extras matter — 3+ characters on screen often, reactors
   lean/laugh/fall in background. A lone character in empty set = fail.
