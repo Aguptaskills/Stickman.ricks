@@ -276,6 +276,23 @@ Proportions of total character height: **head ~25%, body ~30%, legs
   Back view: no face, hair/hat back, costume back bands, outline full
   contour (reference 0:12 bow). Swap/interpolate by facing; never rotate
   a front drawing flat. Both side stills checked against reference.
+- **Body close look (checked 0:28 front / 0:32 side / 0:12 back)**:
+  body chhoti trapezoid cylinder, sir se patli, gardan nahi — sir seedha
+  kandhon par; kandhe dhalan wale; kapde par aadi katarein/band golai
+  mein ghumte hue, un par bindu/silai ki detail; kinare ghumavdaar kaali
+  outline, side par gehri shading, beech mein halki roshni; neeche
+  kinari/fringe; baahen kandhon ke side se patli kaali teeli, haath chhoti
+  kaali goli; pair bahut lambe patle, body kul unchai ka ~30%, sir ~25%,
+  pair ~45%. Side se body aur patli, aage jhuki; peeche se band + sash
+  ki aadi patti, chehra nahi.
+- **Body left/right (user: "ye sab bhi add karo", checked 0:26/0:34)**:
+  side se body saamne se patli cylinder; aage wala kinara seedha sa
+  (chhaati), peeche wala kinara gol ubhra, black outline peeth par sabse
+  moti; costume band side mein sikudte hain, bindu/silai kinaron par
+  paas-paas, beech mein khule (foreshortening = golai); collar V aage
+  kinare ki taraf; paas wali baanh body ke upar se, dusri peeche chhupi;
+  hem golai mein ghumti; pair stride mein; kamar ki latki cheez side ke
+  hisaab se aage/peeche. Left/right mirror, costume pehchan consistent.
 - **Crowd**: extras matter — 3+ characters on screen often, reactors
   lean/laugh/fall in background. A lone character in empty set = fail.
 
