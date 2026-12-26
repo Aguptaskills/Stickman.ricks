@@ -509,3 +509,54 @@ tinted by scene; captions too big or yellow; no crowd reactors; no prop
 FX; slow expression changes; script pace slow with long pauses; promising
 reference quality from an unproven route. State each route's real ceiling
 before building; honest "ye route itna hi dega" beats another fast attempt.
+
+## 15. Extra mechanisms (reference 2: "The Instinct That Makes You Crash")
+Reference: https://youtube.com/shorts/aD73kaL_PtY (Ricks Clips, 59.5s,
+15.4M views at fetch 2026-12-26). Measured: 218 words, 220 wpm, pauses
+max 0.38s, -14.0 LUFS, 22 shots / 21 cuts but opening is ONE 9.5s flight
+with zero cuts in first 5s. Mechanisms below were NOT in sections 0-14;
+add them to the toolbox, use when story fits. Original story/characters
+only, reference frames stay private.
+- **Time-lapse transformation**: seed -> full tree in ~1s (0:00-0:01),
+  growth scale + dust burst + character knocked back. Same for building,
+  repair (wrecked car -> fixed 0:36), ageing, seasons.
+- **Counter/scoreboard gag**: in-world sign with number that changes on
+  the event ("days since..." 7 -> 0 at crash, 0:09-0:11). Number flip
+  lands on impact word; sign is a physical prop on posts.
+- **Assembly build**: workers on ladders build a giant sign piece by
+  piece in shot (frame -> bulbs -> flashing arrow 0:12-0:15); finished
+  sign then changes the story (crashes double). Flashing bulb chase
+  animation, day -> night same set to show it glowing.
+- **Vehicle system**: detailed 3D vehicles (car, tow truck, cruiser)
+  with wheels turning, suspension bounce, headlights + light pools,
+  brake lights, driver visible inside, signs/livery text on body.
+  Driving shots: chase cam behind, side tracking, aerial follow,
+  interior dashboard POV (steering wheel, gauges, windshield, wipers).
+- **Crash physics gag**: vehicle veers, hits, flips/rolls, dust burst,
+  tire detaches and rolls away, smoke column; character climbs out
+  furious. Impact on stressed word, debris settles, nothing floats.
+- **First-person mechanism POV**: reveal shown from inside the subject's
+  eyes (driver POV 0:43-0:58): target sign grows in windshield, eyes
+  lock (face close-up, pupils fix), hands slowly turn wheel toward it
+  while narration explains. Mechanism = what the character sees/does,
+  not only cutaway prop.
+- **Label sign reveal**: mechanism name appears as physical road sign
+  in world ("TARGET FIXATION" 0:43) that camera pushes into; text is
+  diegetic, not overlay. Use for named trick/fact.
+- **Day-night-weather cycle in one set**: same location day -> dusk ->
+  night headlights -> rain (wet road reflections, wipers 0:49-0:58) ->
+  dawn. Light/weather tells time and mood; rain streaks + reflections.
+- **Callback payoff**: final gag reuses earlier prop smaller/changed
+  (tree -> stump crash 0:40, flashing sign still on stump 0:58).
+  Setup prop returns transformed; last 1-2s, no CTA.
+- **Business/money visual**: character profits from the problem (tow
+  guy lawn chair + cash, 0:17-0:22); watcher reaction when business
+  falls (chair tip-over 0:35). Secondary character with own arc.
+- **Authority escalation**: expert/authority tries to prove it wrong
+  and fails worse (sheriff 15 mph, both hands, still crashes 0:24-0:28;
+  speed sign prop shows the number). Escalation by character status.
+- **Aerial scale flight**: camera rises to map-like aerial of road/fields
+  showing emptiness/scale, character shrinks to dot, then dives back
+  (0:05-0:09, 0:38-0:40). One continuous move, no cut.
+- **Interior sets**: garage/workshop with tools, lift, shelves (0:36);
+  car interior. Interior-exterior transitions through door/windshield.
