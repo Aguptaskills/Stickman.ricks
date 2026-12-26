@@ -23,9 +23,9 @@
   middle of EVERY shot checked (no hat-only/empty frames).
 - Character: head/body/leg proportions, detailed costume, white unlit
   face, brows visible, palette locked, no size/position drift, no boil.
-  **TRUE 3D check (sab kuch 3D)**: head/body are real three.js meshes
-  (sphere head, cylinder body, geometry hat/limbs), lit by scene lights,
-  parallax on camera flight — billboard/painted-only volume = fail.
+  **Reference-look check**: drawn character, black outline following
+  body perspective, cylindrical shading, round head — true-3D toy mesh
+  look = fail, flat colour = fail. Set/objects true three.js 3D.
   **Cylindrical body check**: torso shading wraps around a rounded
   cylinder, bands/hem curve like rings; flat board body = fail.
   Hat fully inside canvas (top padding), cap not cut in any still.

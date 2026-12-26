@@ -16,20 +16,21 @@ parallax — sab three.js scene mein banta hai; character usi scene ke andar
 - **Set**: three.js geometry (Box/Cylinder/Cone/Sphere/Plane) with
   painted `CanvasTexture`s (3-5 tones), ink-outline edges, fog for depth,
   foreground/mid/background layers at real z-depths for parallax.
-- **Characters are TRUE 3D meshes — sab kuch 3D (user, 2026-12-26:
-  "abhi bhi body aur head 3d nahi hua, maine kaha ki sab 3d rakho")**.
-  Painted-shading billboards are NOT accepted. Build in three.js:
-  head = sphere (slightly wider than tall, white material, face features
-  as small geometry/texture on the sphere front: brows, eyes, mouth
-  swap by expression), hat = dome/cone geometry + brim disc,
-  body = cylinder/lathe trapezoid with costume texture + raised band
-  rings, belt + buckle, emblem disc, sleeves = tapered cylinders,
-  arms/legs = thin cylinders with sphere joints, hands = spheres,
-  shoes = flattened spheres. Lit by scene lights like the set (face
-  stays near-white via material/emissive balance), real cast + contact
-  shadows. Character turns/moves in 3D space; camera flight shows real
-  parallax on head/body. Flat billboard character or painted-only
-  volume = QA fail.
+- **Characters: reference look — drawn figure, black outline following
+  body perspective (user corrected 2026-12-26: "reference mein jaisa look
+  hai waisa hai, 3D nahi hai, but black outline body ke perspective ke
+  according hai")**. NOT a true 3D mesh (toy look = wrong, v2 rejected
+  for look change) and NOT flat colour either. Character is a drawn
+  figure (canvas billboard in the three.js set) with: thick near-black
+  outline that wraps the contour and changes with pose/perspective
+  (heavier at bottom/side), cylindrical body shading (highlight centre,
+  dark edges, bands curving like rings), round head shading (white
+  centre, crescent side shade), side-profile poses redrawn when turning
+  (reference 0:26, 0:32), long stick limbs with outline, detailed
+  costume. Set/objects/grass/vehicles stay true three.js 3D; character
+  drawing sits inside it with contact shadow and scene-matched light
+  tint on clothes (face stays white). Look must match reference stills
+  side-by-side; toy-like mesh look = fail.
 - **Lighting**: `HemisphereLight` (warm sky / brown ground) +
   `DirectionalLight` warm key with shadow camera fitted to set +
   cool directional fill + `PointLight`s for fire/lamps/torches with
