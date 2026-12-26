@@ -1,0 +1,142 @@
+{
+ "audio": {
+  "music_under_voice_db": 20,
+  "sfx_per_10s": 8,
+  "sfx_under_voice_db": 12
+ },
+ "camera": {
+  "composition_change_seconds": 2.1,
+  "easing": "bell: ease-in, one speed peak, ease-out",
+  "figure_percent_frame_height": [
+   25,
+   50
+  ],
+  "hard_cuts_max": 3,
+  "landing": "big move lands on stressed noun",
+  "moving_percent": 92,
+  "roll_drift_degrees": [
+   2,
+   4
+  ],
+  "style": "one continuous flight, not cut-cut-cut"
+ },
+ "captions": {
+  "black_band": false,
+  "colour": "white, black outline",
+  "size_percent_frame_height": 4,
+  "words_at_a_time": [
+   1,
+   2
+  ],
+  "y_percent": [
+   65,
+   72
+  ],
+  "yellow_highlight": false
+ },
+ "character": {
+  "body_percent_height": 30,
+  "costume": "short trapezoid, detailed painted bands/stitching/belt/emblem",
+  "face": "pure white, unlit",
+  "head_percent_height": 25,
+  "head_wider_than_tall": true,
+  "legs_percent_height": [
+   40,
+   45
+  ],
+  "limbs": "very long thin sticks, small ball hands",
+  "outline_percent_head_width": [
+   5,
+   6
+  ]
+ },
+ "editing": {
+  "expression_change_seconds": [
+   0.3,
+   0.8
+  ],
+  "motion_layers_min": 4,
+  "new_thing_every_seconds": 0.5,
+  "repeated_frames": false
+ },
+ "format": {
+  "clip_seconds": [
+   55,
+   60
+  ],
+  "fps": 30,
+  "height": 1920,
+  "width": 1080
+ },
+ "lighting": {
+  "fill": "cool",
+  "grade": "one global grade, face stays white, one time-shift across clip",
+  "key": "warm pool (fire/lamp)",
+  "palette_night": [
+   "#30384E",
+   "#352E31",
+   "#776866",
+   "#633F2D",
+   "#5F6E91",
+   "#B17840"
+  ],
+  "shadows": "violet-brown, never grey"
+ },
+ "qa": [
+  "reference side-by-side",
+  "contact sheet 0.25s",
+  "duplicate frame check",
+  "caption sync spot-check",
+  "light phone file first",
+  "sample approved before full"
+ ],
+ "reference": "https://youtube.com/shorts/R-mWVMM-LAs",
+ "script": {
+  "cta_inside_clip": false,
+  "hook_by_second": 1,
+  "payoff_last_seconds": 2,
+  "question_at_percent": 70,
+  "reveal_percent": [
+   71,
+   91
+  ],
+  "stakes_by_percent": 14,
+  "words_59s": 213,
+  "words_per_second": 3.6
+ },
+ "set": {
+  "alive_motions_min": 3,
+  "cutaway_mechanism_shot": true,
+  "details_per_shot": [
+   6,
+   10
+  ],
+  "layers": [
+   "foreground occluders",
+   "midground",
+   "background"
+  ],
+  "type": "true 3D (three.js), 2D billboard characters"
+ },
+ "voice": {
+  "loudness_lufs": -14,
+  "max_pause_seconds": 0.45,
+  "median_pause_seconds": 0.32,
+  "talking_percent": 96.8,
+  "true_peak_dbtp": -2
+ },
+ "engine": {
+  "library": "three.js",
+  "version_base": "^0.188.0",
+  "renderer": "WebGLRenderer, PCFSoft shadows, ACES tone mapping, sRGB",
+  "camera": "PerspectiveCamera, animated FOV, roll drift",
+  "characters": "2D canvas -> CanvasTexture billboard, MeshBasicMaterial unlit",
+  "lights": [
+   "HemisphereLight",
+   "DirectionalLight warm key + shadows",
+   "DirectionalLight cool fill",
+   "PointLight fire/lamps"
+  ],
+  "render": "headless Chrome frame-by-frame 30fps -> ffmpeg"
+ }
+}

@@ -1,0 +1,6 @@
+teardowns/*/work/
+*.mp4
+*.mp3
+*.wav
+__pycache__/
+.venv/

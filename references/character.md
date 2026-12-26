@@ -1,0 +1,57 @@
+## 5. Character spec (seen frame-by-frame — where our samples failed)
+Proportions of total character height: **head ~25%, body ~30%, legs
+~40-45%**. The long legs are the signature; short legs = instant mismatch.
+- **Head**: big white round head, slightly **wider than tall**, no nose
+  (tiny nose mark only if identity needs it). Thick near-black brown brush
+  outline (~5-6% of head width), heavier at the bottom. Never thin line.
+- **Face (3D read)**: pure paper-white and **unlit** in every scene —
+  scene light, grade and shadows never tint it; BUT the head is a round
+  3D volume, not a flat circle: fixed soft crescent shade on one side
+  (lavender/violet, ~30% opacity), brighter centre-left highlight zone,
+  outline heavier at bottom, slight glow. Cheeks/jaw implied by shading,
+  never a flat white disc. Reference: 0:06 wall close, 0:12 captain,
+  0:28 shake close-up, 0:54 biggest guy. Heavy brows always visible, high on forehead. Eyes: tall
+  dark ovals default; half-lidded flat eyes for smug/angry; white rings
+  with dot pupils for shock; `><` laugh; dash eyes blink/sleepy. Mouth:
+  tiny line default, wide D-grin with tooth row, open oval shock, frown.
+  Expression swaps in **1 frame**, meaningful change every 0.3-0.8 s in
+  action beats; eyes dart; mouth moves only on quoted dialogue.
+- **Body / clothes (3D read, CYLINDRICAL)**: SHORT trapezoid/pear
+  silhouette but the torso is a rounded CYLINDER — sides curve, shading
+  wraps around it (highlight strip centre-left, midtone, dark
+  violet-brown at both edges), horizontal bands and hem curve downward
+  at centre like rings on a cylinder, belt/emblem sit on the curved
+  surface, sleeves are small shaded cylinders. Clothes may fall below
+  the waist (robe/kurta/coat/armor skirt per story); length is outfit
+  choice, cylindrical volume is mandatory. Clothes with
+  DETAIL and VOLUME — armor/robe bands are raised strips (highlight line
+  on top edge, shadow under each band), side shading gradient across the
+  torso (light centre -> dark violet-brown side), folds/creases, belt/
+  sash with buckle, raised circular emblem with its own highlight,
+  layered collar, gold chain, pockets with shadow, puffy volumetric
+  sleeves, stitching dots. Hat/cap is a shaded dome (highlight + side
+  shade + brim shadow on forehead), never a flat shape. Reference:
+  0:12 captain armor bands, 0:35 orange armor, 0:38 costume close-up,
+  0:54 segmented armor. Plain flat single-colour body = fail.
+  One accent colour per character, palette locked across all frames,
+  original outfits designed fresh per video, never reuse old cast.
+- **Limbs**: VERY LONG thin stick legs, thin stick arms (dark ink, ~4-5%
+  of head width), small dark ball hands (~10-12% of head width), tiny dark
+  shoe ovals. Walk = leg swing + body tilt/bob + translation, stance foot
+  planted, cycle ~0.53 s; idle = blink + tiny sway, never trembling.
+- **Hats/hair**: sit ON the crown, worn not floating, brows show under
+  brim. Identity props (mukut, tail, ears) only when character needs them.
+  **Canvas padding rule (user caught 2026-12-26: "sar pe tope cut kyun
+  rahe hai")**: character canvas must have top padding so cap dome, button
+  and brim are FULLY inside the canvas with margin — head centre low
+  enough that hat top y > 8px. Check every still: cut/flat hat = fail,
+  re-render before delivery.
+- **Grounding**: dark blob/contact shadow under feet + cast shadow in
+  scene; character never melts into set — face-vs-background contrast
+  high, dark pool/rim behind figure when background is bright.
+- **Acting**: anticipation 4-6 f -> action ~6 f ease-out -> overshoot ->
+  settle 8-10 f; eyes open 1 f before gesture; other characters react
+  6-9 f later, background chain reactions staggered. Pose pop-then-settle
+  (1 f snap, 6-8 f spring). No breathing loops, no beat-pulse jitter.
+- **Crowd**: extras matter — 3+ characters on screen often, reactors
+  lean/laugh/fall in background. A lone character in empty set = fail.

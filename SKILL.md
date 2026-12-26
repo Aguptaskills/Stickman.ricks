@@ -1,0 +1,472 @@
+---
+name: stickman-ricks
+description: >-
+  Video-making skill for ditto-style animated comedy explainer Shorts and
+  videos (Ricks Clips reference style): code-drawn stick characters with
+  cylindrical 3D-shaded clothes and round white faces inside a detailed
+  three.js 3D set, continuous camera flight with roll drift, warm-vs-cool
+  lighting, detailed background objects and grass, 1-2 word captions,
+  measured script beat formula. Use when the user asks to make such a
+  clip/video, reverse-engineer a reference Short, or build in this style.
+  Works in Muse, Claude Code, Codex and Antigravity.
+---
+
+# Ditto Animated Shorts — Reverse-Engineered Style Skill
+
+User instruction (2026-12-26): "mujhe ditto aisa banana hai" / "ab is reversed
+engineer file ko aisi video ke liye skill bana de, camera aur jo bhi hai isme
+sab daal". This skill is built from the measured teardown of the reference
+Short the user supplied (Ricks Clips, "Why Samurai Feared The Flying
+Thunder", 59.1 s), reverse-engineered with the kelano86/reverse-video repo
+(MIT) plus frame-by-frame contact-sheet reading. Full teardown:
+`~/workspace/reverse-engineer/teardowns/ricksclips-flying-thunder/teardown.md`.
+Reference video/frames/transcript stay private in that folder's `work/` —
+never publish, upload or copy them. Style traits are matched ditto; story,
+characters, outfits, jokes and voice are always our own originals.
+
+Where this skill's measured numbers differ from the older
+`ricks_comedy_explainer` skill (OMNIVISION-based), THIS skill wins for
+"ditto aisa" videos: head shape, leg length, caption size/words, camera
+flight and script pace below are measured from the actual reference.
+
+## 0. Reference video (MANDATORY — check before every build)
+**Reference:** https://youtube.com/shorts/R-mWVMM-LAs
+"Why Samurai Feared The Flying Thunder" — Ricks Clips, 59.1 s, 1080x1920, 30 fps.
+Local private analysis copies (never publish/upload/share these):
+- Teardown: `~/workspace/reverse-engineer/teardowns/ricksclips-flying-thunder/teardown.md`
+- Contact sheets every 0.25 s: `~/workspace/reverse-engineer/teardowns/ricksclips-flying-thunder/work/img/sheet_01.jpg` … `sheet_05.jpg`
+- Hook sheet: `.../work/img/hook_5s.jpg`, palette: `.../work/img/palette.jpg`,
+  pacing map: `.../work/img/pacing_map.png`, numbers: `.../work/summary.md`
+
+Before designing cast, set, lighting or camera for ANY ditto video:
+open the reference link (or the contact sheets) and re-check the exact
+timestamps below. Then compare our stills side-by-side with the reference
+at the same size. If a trait below is missing in our frame, it is not
+ditto yet — fix it before rendering, not after delivery.
+
+### Timestamp guide — what to copy (style trait) from where
+| Time | Look at this | Trait to match |
+|---|---|---|
+| 0:00-0:01 | Hero close, lantern top-left, grass foreground | Character proportions: big white round head, short detailed body, very long stick legs; foreground occluder in frame 0 |
+| 0:01-0:02 | Bomb rolls away, camera follows low | Camera follow-the-object, ground plane stretch, wide FOV |
+| 0:02-0:04 | Campfire wide, guards around fire | Lighting: warm orange fire pool vs deep blue night, moon, tents in layers |
+| 0:04-0:06 | Aerial pull-back over whole camp/city | Camera pull-back reveal + tilt, scale beat, composition change without cut |
+| 0:06-0:09 | Hero on city wall, moon behind | Medium framing, face pure white against dark sky, rim/standout |
+| 0:09-0:12 | Tent interior, captain enters frame | Camera flight through space into interior, warm interior light, patterned rug/furniture detail |
+| 0:12-0:16 | Captain close, dialogue, hero subdued | Face acting: brows, half-lidded eyes, mouth on quoted line, reaction timing |
+| 0:16-0:19 | Captain sleeps, hero sneaks through gate | Corridor lighting, hanging lamps, depth layers, sneak acting |
+| 0:20-0:24 | Guards dive for cover at campfire | Crowd reactors, chain reaction stagger, anticlimax stillness |
+| 0:24-0:32 | One guy creeps, picks up, shakes, sealed | Camera slow orbit/push around one character, expression swaps every 0.3-0.8 s, background peekers |
+| 0:32-0:35 | Sword whack, blade snaps, sparks | Impact tiers, prop FX, snap timing on stressed word |
+| 0:35-0:39 | Whole camp betting, gold tray macro | Crowd density, macro prop push-in, glossy gold highlight, costume detail close-up |
+| 0:39-0:44 | Swings fail, conical-hat guy, lightning | Scale contrast (huge foreground vs tiny background), lightning FX on name reveal |
+| 0:44-0:48 | Bomb opens, spool cutaway floats apart | Mechanism reveal shot: oversized prop, parts separated, sparks |
+| 0:48-0:54 | Fuse creeping macro, ground cracks, pull-back | Macro-to-wide camera, fuse glow, time-passing light shift |
+| 0:54-0:57 | Biggest guy, antler helmet, sunrise | Payoff staging: hero centre, flankers as audience, daylight grade shift |
+| 0:57-0:59 | Explosion flash, mushroom cloud wide | One white/orange flash, final wide held, end on payoff, no CTA |
+
+### Camera rolling — reference behaviour to reproduce
+- The camera almost never stops: slow **roll drift (±2-4°)** while pushing,
+  pulling or arcing; horizon tilts gently, never locked level for long.
+- Long flights, not cuts: 0:01-0:12 is effectively one journey
+  (bomb -> campfire -> aerial -> wall -> tent) with composition changing
+  every ~2 s. 0:20-0:32 orbits/pushes around the campfire guy.
+  0:38 macro push into gold tray. 0:44-0:48 orbits the opening prop.
+  0:53-0:54 pulls back from cracked ground to whole camp.
+- Every move: ease in, one speed peak, ease out (bell), landing on the
+  stressed noun. Foreground objects wipe past the lens during flight.
+- Check our sample against this: if the horizon is dead level and the
+  frame is parked for >0.5 s, it does not match the reference.
+
+### Lighting — reference behaviour to reproduce
+- Night base `#30384E` blue; every warm source (lantern 0:00, campfire
+  0:02, tent lamps 0:09, torches 0:35) makes a visible orange pool on
+  ground/faces of props, with halo. Shadows stay violet-brown, not grey.
+- Face is always pure white, untouched by fire/moon light (0:06 wall,
+  0:12 captain, 0:28 close-up) — render character cards unlit.
+- Light tells time: deep night -> pale dawn 0:54 -> bright explosion
+  0:57. Plan one grade shift across the clip, not one flat grade.
+- Lightning 0:43 and explosion 0:57 are the only white-flash moments.
+
+### Character — reference behaviour to reproduce
+- **Face and clothes read 3D, not flat (user, 2026-12-26: "reference clip
+  me jo character ke kapde aur chehra 3d hai wo skill me add kar")**:
+  check 0:00 hero, 0:12 captain armor, 0:38 gold-tray guy, 0:54 biggest
+  guy. **Body/clothes are CYLINDRICAL (user clarified 2026-12-26:
+  "lambai zyada hai ya nahi ye to pata nahi lekin cylindrical type
+  dikhte hai")**: torso reads as a rounded cylinder, not a flat board —
+  curved sides, shading wrapping around (bright centre strip -> midtone
+  -> dark violet-brown edges), bands/hem curving like rings around the
+  cylinder, sleeves as small cylinders. Length below waist varies by
+  outfit; the cylindrical volume is the must-match trait
+  (0:00 hero, 0:12 captain, 0:40 conical-hat, 0:54 biggest guy).
+  Head is a round volume: white centre, soft crescent shade on one
+  side, thick outline heavier at bottom, hat is a shaded dome sitting on
+  the sphere. Costume is layered volume: raised armor/robe bands with
+  top highlight and bottom shadow, side shading gradient (light side ->
+  dark side), folds, belt/sash with buckle, raised circular emblem,
+  puffy sleeves, stitching dots on the bands. One flat colour fill with
+  no shading = mismatch, even if proportions are right.
+- Cast changes per story, proportions never change: head ~25%, body ~30%,
+  legs ~40-45% of height (check 0:00 hero, 0:26 guy, 0:54 biggest guy).
+- Costume detail at close range: armor bands, stitching dots, belt,
+  emblem, chains, layered robe (0:12 captain, 0:38 gold-tray guy).
+- Hats sit on crown, brows visible under brim (0:40 conical hat,
+  0:54 antler helmet). Expressions swap in 1 frame; crowd reacts behind.
+
+## When to use
+- Any clip/video the user wants "ditto / ekdam reference jaisa" in this
+  code-drawn stick-character-in-3D-world comedy explainer style.
+- New reference link given: reverse-engineer it first (section 1), update
+  the numbers, then build. Never guess the style from memory.
+- Reply in simple Roman Hinglish. Downloads/rendering on Muse's machine do
+  not use the user's data — say so upfront.
+- Sample-first always: 10 s sample + stills approved before full render.
+  Silence is not approval. Nothing uploaded without explicit approval.
+
+## 1. Reverse-engineer any new reference (repo method)
+Repo: `~/workspace/reverse-engineer/reverse-video-repo` (kelano86/reverse-video,
+MIT, already cloned). Light venv: `~/workspace/reverse-engineer/.venv`
+(numpy, pillow, opencv-headless, faster-whisper, yt-dlp; node on PATH).
+```
+.venv/bin/python -I reverse-video-repo/scripts/fetch.py "<url>" teardowns/<slug>/work
+.venv/bin/python -I reverse-video-repo/scripts/measure.py teardowns/<slug>/work --stems off --ocr off --model tiny --lang en
+```
+- fetch needs node for YouTube; no cookies without asking the user first.
+- measure writes summary.md (hard numbers), measures.json, transcript.txt,
+  img/ contact sheets every 0.25 s, hook sheet, palette, pacing map.
+- Read summary.md whole, then EVERY contact sheet. Numbers first, eyes
+  second: cuts/camera/pace from numbers; character/set/caption from frames.
+- Full run (music/SFX split, OCR captions) needs torch/demucs/rapidocr —
+  heavy (~3 GB models); only install if the user asks for that depth.
+- Write teardown.md + update this skill's numbers if they moved.
+
+## 2. Format (measured)
+- Vertical 1080x1920 (9:16), 30 fps, clip 55-60 s target.
+- Light phone-playable file first (<15 MB clip); master kept separately.
+- Long video: same engine/style, horizontal 1920x1080, 4-5 min, chapters
+  each following the same beat formula; subscribe line only at the very
+  end and only if the user asks.
+
+## 3. Script formula (measured beat map — the retention engine)
+Reference: 213 words / 59.1 s = 216 wpm overall, 223 wpm while talking,
+talking 96.8% of the time, first word at 0.0 s, 12 words in first 3 s,
+14 sentences averaging 15.2 words, 1 question.
+Scale: ~3.6 words/second of clip. 59 s ≈ 210 words; 45 s ≈ 160 words.
+Hinglish narration: count spoken words the same way, keep the pace.
+
+Beats, in order, with timing as % of clip:
+1. **Hook paradox (0-6%)**: hero does something that sounds wrong/backwards.
+   Line 1 is the curiosity gap. No intro, no "aaj hum dekhenge".
+2. **Stakes (6-14%)**: one big number + one deadline. "You see..." energy.
+3. **Put-down (14-26%)**: an authority rejects the idea; ONE quoted dialogue
+   line, mouth acting on that line only.
+4. **Action repeat + anticlimax (26-41%)**: hero does it anyway; big
+   reaction build-up, then nothing happens. The pause gag.
+5. **Escalation x3 (41-69%)**: strangers/crowd get obsessed; each attempt
+   fails funnier (shake it, sword snaps, betting crowd, swings).
+6. **Question (~70%)**: narrator asks what the viewer is asking.
+7. **Mechanism reveal (71-91%)**: oversized cutaway prop shows HOW it
+   works, visually, while narration explains in one analogy.
+8. **Payoff (91-100%)**: biggest character, final action, explosion-scale
+   visual payoff, last wide held ~1 s. No CTA inside the clip.
+- Every noun and verb in narration gets a visual on that word.
+- Comedy from situation/escalation, not dialogue jokes. Mythology stays
+  respectful; fact-check claims; mark popular retellings as such.
+- Deliver script + shot list before building: per beat — line, set,
+  characters, action on stressed word, expression, camera move, caption.
+
+## 4. Voice (user supplies it)
+- Send dialogue as copy-paste Devanagari chunks; user returns ElevenLabs
+  voice, same narrator every time. Never clone/extract a creator's voice.
+- Edit: tighten every pause to **<=0.45 s** (reference median 0.32 s,
+  longest 0.46 s, none over 0.7 s), normalize **-14 LUFS**, true peak
+  **-2 dBTP**. Never speed voice >3%; retime shots to the voice.
+- Word timestamps on edited audio (faster-whisper). Voice is master clock:
+  shots, gags, captions, camera landings anchor to words, key action
+  within ±1-2 frames of its stressed word.
+- Expressive pitch/speed variation, flowing, never flat stop-start TTS.
+
+## 5. Character spec (seen frame-by-frame — where our samples failed)
+Proportions of total character height: **head ~25%, body ~30%, legs
+~40-45%**. The long legs are the signature; short legs = instant mismatch.
+- **Head**: big white round head, slightly **wider than tall**, no nose
+  (tiny nose mark only if identity needs it). Thick near-black brown brush
+  outline (~5-6% of head width), heavier at the bottom. Never thin line.
+- **Face (3D read)**: pure paper-white and **unlit** in every scene —
+  scene light, grade and shadows never tint it; BUT the head is a round
+  3D volume, not a flat circle: fixed soft crescent shade on one side
+  (lavender/violet, ~30% opacity), brighter centre-left highlight zone,
+  outline heavier at bottom, slight glow. Cheeks/jaw implied by shading,
+  never a flat white disc. Reference: 0:06 wall close, 0:12 captain,
+  0:28 shake close-up, 0:54 biggest guy. Heavy brows always visible, high on forehead. Eyes: tall
+  dark ovals default; half-lidded flat eyes for smug/angry; white rings
+  with dot pupils for shock; `><` laugh; dash eyes blink/sleepy. Mouth:
+  tiny line default, wide D-grin with tooth row, open oval shock, frown.
+  Expression swaps in **1 frame**, meaningful change every 0.3-0.8 s in
+  action beats; eyes dart; mouth moves only on quoted dialogue.
+- **Body / clothes (3D read, CYLINDRICAL)**: SHORT trapezoid/pear
+  silhouette but the torso is a rounded CYLINDER — sides curve, shading
+  wraps around it (highlight strip centre-left, midtone, dark
+  violet-brown at both edges), horizontal bands and hem curve downward
+  at centre like rings on a cylinder, belt/emblem sit on the curved
+  surface, sleeves are small shaded cylinders. Clothes may fall below
+  the waist (robe/kurta/coat/armor skirt per story); length is outfit
+  choice, cylindrical volume is mandatory. Clothes with
+  DETAIL and VOLUME — armor/robe bands are raised strips (highlight line
+  on top edge, shadow under each band), side shading gradient across the
+  torso (light centre -> dark violet-brown side), folds/creases, belt/
+  sash with buckle, raised circular emblem with its own highlight,
+  layered collar, gold chain, pockets with shadow, puffy volumetric
+  sleeves, stitching dots. Hat/cap is a shaded dome (highlight + side
+  shade + brim shadow on forehead), never a flat shape. Reference:
+  0:12 captain armor bands, 0:35 orange armor, 0:38 costume close-up,
+  0:54 segmented armor. Plain flat single-colour body = fail.
+  One accent colour per character, palette locked across all frames,
+  original outfits designed fresh per video, never reuse old cast.
+- **Limbs**: VERY LONG thin stick legs, thin stick arms (dark ink, ~4-5%
+  of head width), small dark ball hands (~10-12% of head width), tiny dark
+  shoe ovals. Walk = leg swing + body tilt/bob + translation, stance foot
+  planted, cycle ~0.53 s; idle = blink + tiny sway, never trembling.
+- **Hats/hair**: sit ON the crown, worn not floating, brows show under
+  brim. Identity props (mukut, tail, ears) only when character needs them.
+  **Canvas padding rule (user caught 2026-12-26: "sar pe tope cut kyun
+  rahe hai")**: character canvas must have top padding so cap dome, button
+  and brim are FULLY inside the canvas with margin — head centre low
+  enough that hat top y > 8px. Check every still: cut/flat hat = fail,
+  re-render before delivery.
+- **Grounding**: dark blob/contact shadow under feet + cast shadow in
+  scene; character never melts into set — face-vs-background contrast
+  high, dark pool/rim behind figure when background is bright.
+- **Acting**: anticipation 4-6 f -> action ~6 f ease-out -> overshoot ->
+  settle 8-10 f; eyes open 1 f before gesture; other characters react
+  6-9 f later, background chain reactions staggered. Pose pop-then-settle
+  (1 f snap, 6-8 f spring). No breathing loops, no beat-pulse jitter.
+- **Crowd**: extras matter — 3+ characters on screen often, reactors
+  lean/laugh/fall in background. A lone character in empty set = fail.
+
+## 6. Set / world (true 3D, detailed, alive)
+- Code-drawn 2D character cards (billboards, always facing camera) inside
+  a **true three.js 3D set**. Flat image background = delivery-blocking.
+- Layered depth every shot: **foreground occluders** (grass, props, door
+  frame, huge hero prop at frame edge) + midground action + background
+  (tents/houses, trees, mountains, sky, moon/sun). Parallax between
+  layers during camera flight is mandatory.
+- Painted textures (3-5 tones, worn edges), ink outlines on props,
+  bevelled edges, joints/mouldings: 6-10 small details per shot.
+  Props are hero objects: oversized, shaded, glossy highlights on
+  metal/glass/lacquer (2-5% of pixels near-white shine).
+- **Background objects are DETAILED, never plain colour-filled shapes
+  standing in a row (user, 2026-12-26: "character ke alawa jo objects
+  background things detailed hai, sirf rang bhare hue shapes khade nahi
+  hai, wahi three.js se theek rehta hai")**: every tent/house/tree/
+  barrel/table/wall has its own construction — roof + walls + door +
+  window glow + trim, wood planks + hoops + nails, leaves clusters +
+  trunk shading, stone courses, hanging lamps, signs, crates, fences.
+  Shading wraps each object (lit side / shadow side), contact shadow
+  grounds it, texture breaks every big surface. A plain coloured box,
+  cone or cylinder with nothing on it = QA fail. This is exactly why
+  the set is built in three.js geometry + painted CanvasTextures, not
+  flat shapes. Reference: 0:02 camp tents+tables+fire, 0:06 city wall,
+  0:09 tent interior furniture/rug, 0:35 torches/barrels, 0:44 prop
+  cutaway detail.
+- **Grass / ground like reference (user, 2026-12-26: "grass reference
+  jaisi, object waisa, sab kuch waisa")**: foreground grass tufts —
+  clusters of thin tapered blades/spikes in 2-3 greens, taller at frame
+  edges, swaying slightly, occluding feet/props for depth; dirt ground
+  with painted texture (patches, stones, wheel/foot marks), path edges
+  defined, scattered small rocks/plants. Never a flat green/brown plane.
+  Reference: 0:00 foreground grass + dirt, 0:02 camp ground, 0:20
+  campfire clearing, 0:54 cracked ground. In three.js: instanced blade
+  cones/cards + textured ground plane + scattered detail meshes.
+- **Sab kuch waisa (everything ditto)**: grass, objects, character,
+  lighting, camera — every visible element is checked against the
+  reference timestamp guide (section 0) before delivery; "close enough"
+  on any element is a fail the user will spot.
+- **Alive checklist per set (3-4 minimum)**: fire flames + sparks, smoke
+  columns, drifting clouds, birds, flags/signs swaying, lamp flicker,
+  dust/pollen in light, background people. Zero background motion =
+  unfinished. Subtle, no obvious short loops, no repeated frames.
+- One **cutaway/mechanism shot** per clip: oversized prop opens up,
+  parts float apart, sparks/glow show the working (the reveal beat).
+- In-world signs/labels 3-6 per video carrying a joke or fact; never a
+  sign that spoilers the reveal before its line.
+- Sets built once as reusable functions (world builder, cast builder),
+  reused across videos; closed sets so no wall ends show in camera path.
+
+## 7. Lighting / colour / grade (measured)
+Reference palette: `#30384E` 28%, `#352E31` 28%, `#776866` 11%,
+`#633F2D` 11%, `#5F6E91` 8%, `#B17840` 5%. Brightness 0.301 (dark,
+cinematic), saturation 0.351. Night version = deep blue world + warm
+orange fire pools. Day version keeps the same logic: warm key, cool fill.
+- One warm key light + cool fill; lamps/fire = bright core, halo, warm
+  pool on floor/ground around them.
+- Shadows violet-indigo/brown, saturated, **never grey or blue-black**.
+- Depth cueing: darker foreground framing, lit figure, lighter cooler
+  background; haze only by distance. Sky/light can shift across the
+  clip to show time passing (night -> sunrise in reference).
+- Grade: one global grade only (contrast up, warm gain, saturation up,
+  shadows without blue); ACES/Neutral tone mapping, sRGB out. Face fill
+  stays paper-white through the grade (render cards unlit).
+- Flat lighting, one-colour wash, or face tinted by scene = fail.
+
+## 8. Camera (measured — the #1 ditto ingredient)
+Reference: only 15 shots / 14 cuts in 59 s (14.2 cuts/min, median shot
+3.33 s), first cut at 0.83 s, camera moving ~92% of the time, 9 snap
+zooms, long continuous flights of 11.6 s / 12.7 s / 9.2 s. It is ONE
+continuous camera flight, not cut-cut-cut.
+- **Composition changes every ~2.1 s via camera**, not cuts: fast eased
+  move (0.3-0.6 s) into each new composition, then slow drift with a
+  little roll. Never park; longest dead rest ~0.5 s; while action is the
+  show, keep a slow push (+0.07 to +0.13% zoom/frame).
+- **Move vocabulary**: push-in (far -> close, figure 15% -> 45% of frame
+  height), pull-back reveal, arc/orbit around subject, tilt-up reveal,
+  follow-the-object, foreground wipe (pass a prop/grass/doorframe),
+  push-through (door, window, into the prop), look-through iris,
+  macro-prop -> pull back to character, speed whip with motion blur on
+  place change. Moving dissolves 6-10 f when needed. Hard cuts <=2-3 per
+  clip, on a word onset, for place change or payoff only.
+- **Bell easing**: every move eases in, ONE speed peak, eases out
+  (22-74 f). Push-in arrives fast then settles. Snap zoom accent at most
+  1 frame of +1.7-2.7% on a real impact; no shake (p90 ~0).
+- **Framing**: story shots full figure 25-50% of frame height, floor and
+  surroundings visible; dialogue figure 34-44%, head 15-28% of width;
+  hook protagonist readable in frame 0 (25-60% height), one thing to
+  look at. Face fills at most ~60% of frame width. Never a hat-only or
+  empty establishing frame; no shot without a character (or macro of the
+  prop the narrator names, then pull back to a character).
+- **Angles**: high angle = situation/place/scale, low angle = physical
+  feat/power, eye height = reactions. Alternate scale macro -> wide ->
+  face; never two medium shots in a row.
+- **Lens feel**: wide FOV (vertical ~85-100 in close flight sections,
+  narrower ~45-70 for wides), strong perspective: ground plane stretches,
+  foreground prop huge. Slight roll drift (~±2-4°) during flight.
+  9:16 math: keep two-shots within ±0.5-0.7 m of look point at 2-4 m.
+- **Landing rule**: the big move IS the reveal and lands on the key noun
+  of the line. Camera plan is written per line in the shot list before
+  rendering: start framing, move type, landing word, end framing.
+
+## 9. Editing / motion layers
+Something moves EVERY frame; something new every ~0.5 s. Stack at least
+4 of these 7 layers in every shot, always A or D, plus F and G:
+A story action on the word, B face (expression/eye darts), C body idle
+(sway, fidget, prop handling), D reactors, E props/FX (sparks, glints,
+smoke, glow, lightning), F living environment, G parallax.
+- Pace by quarter: steady ~5.3 s/shot feel for first 3/4 (composition
+  still changes via camera), final quarter accelerates to ~1.8 s/shot
+  for payoff. 57% of cuts land on a word start.
+- Impacts in 3 tiers: puff + strokes; 1-frame starburst + object shake
+  5 f; one white flash frame per video at climax only.
+- Never repeat/loop/ping-pong frames to fake smoothness or length.
+  Disclose any shortcut in a sample before the user finds it.
+
+## 10. Captions (seen)
+- **1-2 words at a time** (rarely 3), white bold rounded font (Lilita One
+  style), black outline, centred at **y ~65-72%** of frame height,
+  modest size (~4% of frame height), small pop 88->100% on entry.
+- No black band, no yellow highlight, caption band clear of faces.
+- Sync word-by-word to edited voice; spot-check sync at several times.
+
+## 11. Audio
+- Voice -14 LUFS / peak -2 dBTP (section 4). Music bed ~20 dB under
+  voice, light playful (ukulele/pizzicato/light-jazz feel), never silent,
+  mood shift at reveal. Licence-free or self-made only.
+- SFX ~8 hits per 10 s, peaking ~12 dB under voice, frame-pinned to
+  on-screen actions: whoosh on camera moves, chime on reveal, cartoon
+  foley on gags (squeak, bloop, thud, ding, snap). About 1 in 3 scene
+  changes gets a hit, not every one. Sparser in long videos.
+
+## 11.5 Engine — three.js (mandatory)
+Is skill ke saath **three.js** use hota hai. Set, camera, lighting, shadow,
+parallax — sab three.js scene mein banta hai; character usi scene ke andar
+2D canvas billboard hota hai. Koi flat image background ya slideshow nahi.
+- **Stack**: three.js (base engine `~/workspace/ricks-style-sample/v3/`,
+  three ^0.188.0, puppeteer-core headless Chrome frame render) + ffmpeg
+  (captions burn-in, voice/music mux, loudness) + faster-whisper (word
+  timestamps). Node render, sab Muse ki machine par, user ka data nahi.
+- **Renderer**: `THREE.WebGLRenderer` antialias, `preserveDrawingBuffer`,
+  `shadowMap` PCFSoft, `ACESFilmicToneMapping`, exposure ~1.0-1.12,
+  `outputColorSpace = SRGBColorSpace`, 1080x1920.
+- **Camera**: `THREE.PerspectiveCamera`, FOV animated per shot (wide
+  ~85-100 in close flight, ~45-70 wides), position + lookAt target +
+  roll (camera.up tilt / rotateZ after lookAt, ±2-4° drift) keyframed
+  per line with bell easing; flight path planned in shot list.
+- **Set**: three.js geometry (Box/Cylinder/Cone/Sphere/Plane) with
+  painted `CanvasTexture`s (3-5 tones), ink-outline edges, fog for depth,
+  foreground/mid/background layers at real z-depths for parallax.
+- **Characters**: drawn on 2D canvas each pose/expression ->
+  `THREE.CanvasTexture` on a plane billboard that always faces camera
+  (lookAt camera, y-locked), unlit material (`MeshBasicMaterial`) so the
+  white face never tints; blob contact shadow mesh + real cast shadow.
+  **3D look of face + clothes is painted into the canvas drawing**
+  (reference 0:12 / 0:38 / 0:54): head sphere shading (white centre,
+  lavender crescent side shade, bottom-heavy outline), costume volume
+  (torso side gradient, raised bands with highlight+shadow edges, folds,
+  buckle/emblem highlights, puffy sleeves, shaded hat dome + brim
+  shadow). Where a part must turn in space (hat, emblem, prop), use real
+  three.js geometry (sphere/cone/torus) with the same palette. Flat
+  single-colour face or clothes in a still = QA fail.
+- **Lighting**: `HemisphereLight` (warm sky / brown ground) +
+  `DirectionalLight` warm key with shadow camera fitted to set +
+  cool directional fill + `PointLight`s for fire/lamps/torches with
+  flicker, halo sprites and warm pool decals. Shadows violet-brown via
+  hemisphere/ambient tint, never grey.
+- **FX**: three.js sprites/points for sparks, smoke, dust, fire glow;
+  emissive materials for lamps, gold, lightning, explosion flash.
+- **Render**: deterministic frame-by-frame (scene time = frame/30),
+  parallel chunks, PNG/JPG frames -> ffmpeg H.264 + AAC, captions as
+  ASS/overlay synced to word timestamps, loudness -14 LUFS / peak -2.
+- Reuse set/cast builder functions across videos; new story = new cast
+  drawings + new set dressing, same engine.
+
+## 12. Pipeline (in order, no skipping)
+1. Topic from user; research/fact-check sharpens angle, never replaces it.
+2. Retention script per section 3 + shot list with camera plan per line.
+3. Dialogue file to user; voice back; edit pauses/loudness; word times.
+4. Cast sheet (new original cast) + set stills; user approves look.
+5. **10 s sample** in full style; user verdict on look/motion/sync as
+   separate points. Fix only the rejected part, keep approved parts.
+6. Full render in parallel chunks, native 1080x1920, 30 fps. Engine:
+   three.js set + canvas billboard characters (base:
+   `~/workspace/ricks-style-sample/v3/`), captions burned in, music/SFX.
+7. Self-QA before delivery (section 13). Fix failing shots, re-render.
+8. Deliver light file + specs + honest gaps; ask verdict. No upload
+   without explicit approval of that exact video.
+
+## 13. QA gates (all must pass before sending)
+- **Reference comparison**: our stills placed side-by-side with reference
+  contact sheets (section 0) at same size — character proportions,
+  lighting pools, camera roll/framing, caption size/position checked
+  trait by trait against the timestamp guide. Any missing trait = fix.
+- Contact sheet every 0.25 s eyeballed against this skill; still from
+  middle of EVERY shot checked (no hat-only/empty frames).
+- Character: head/body/leg proportions, detailed costume, white unlit
+  face, brows visible, palette locked, no size/position drift, no boil.
+  **Face + clothes 3D check** vs reference 0:12/0:38/0:54: head sphere
+  shading, raised bands, torso gradient, shaded hat dome — flat = fail.
+  **Cylindrical body check**: torso shading wraps around a rounded
+  cylinder, bands/hem curve like rings; flat board body = fail.
+  Hat fully inside canvas (top padding), cap not cut in any still.
+- Camera: moving ~92% of time, composition change <=2.2 s, bell easing,
+  no parking, no shake, landings on stressed words.
+- Motion: every 0.5 s window has new motion; action matches narration
+  line by line; character still in pauses; zero repeated frames
+  (duplicate-frame check run, result stated).
+- Set/light: foreground+mid+background, alive motions listed and
+  visible, warm pool vs cool fill, shadows not grey, face contrast high.
+  **Detailed-object check**: no plain colour-filled shape standing bare —
+  every background object has construction detail, texture, shading and
+  contact shadow (three.js geometry + CanvasTexture, section 6/11.5).
+  **Grass/ground check**: foreground tufts, textured dirt, path/stones;
+  flat plane = fail. Sab kuch reference jaisa, element by element.
+- Captions: 1-2 words, white, y~68%, sync spot-checked.
+- Audio: pauses <=0.45 s, -14 LUFS, peak -2, music under voice, SFX pinned.
+- File plays on phone: light copy sent first, size/specs stated.
+
+## 14. Known failure modes (our rejected samples — do not repeat)
+Body too big/boxy with short legs; plain costume; flat/empty background;
+no foreground layer; static or cut-based camera; flat lighting; face
+tinted by scene; captions too big or yellow; no crowd reactors; no prop
+FX; slow expression changes; script pace slow with long pauses; promising
+reference quality from an unproven route. State each route's real ceiling
+before building; honest "ye route itna hi dega" beats another fast attempt.
