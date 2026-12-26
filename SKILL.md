@@ -342,6 +342,14 @@ continuous camera flight, not cut-cut-cut.
   narrower ~45-70 for wides), strong perspective: ground plane stretches,
   foreground prop huge. Slight roll drift (~±2-4°) during flight.
   9:16 math: keep two-shots within ±0.5-0.7 m of look point at 2-4 m.
+- **Frame safety — kuch kata hua nahi (user, 2026-12-26: "cheezein cut
+  kyun rahi hai, proper bana")**: characters, hero props and faces stay
+  FULLY inside the frame with margin in every frame; camera path and
+  character placement are planned so nobody drifts half out at an edge.
+  Only deliberate foreground occluders (grass tufts, door frame edge)
+  may touch the border, and they must read as foreground, never as a
+  half-cut character/object. Check all four edges of every still and
+  the full flight: unintended cut = fail, fix camera/placement, re-render.
 - **Landing rule**: the big move IS the reveal and lands on the key noun
   of the line. Camera plan is written per line in the shot list before
   rendering: start framing, move type, landing word, end framing.
