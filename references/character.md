@@ -115,5 +115,17 @@ Proportions of total character height: **head ~25%, body ~30%, legs
   perspective se chuno — peeche se, side se, upar se — character ko
   camera ke liye ghumana galat hai. Har action mein pehle facing likho:
   kaun kiski taraf dekh raha hai, camera kahan hai.
+- **Character design decision (user, 2026-12-26: "uska baal hoga ya
+  nahi, kapde kaise honge, ye sab")**: video se pehle har character ka
+  DESIGN CARD banao aur look sheet ke saath dikhao: naam, umar/role,
+  baal hoga ya nahi + baal style ya topi/pagdi/mukut, kapde type + rang
+  (palette lock), band/sash/emblem/belt, joote, expression set (default,
+  khushi, gussa, hairani, darr), pehchan wali cheez/prop. User jo bataye
+  wahi rakho; jo na bataye wo kahani, jagah, samay aur samaj ke hisaab se
+  khud decide karo (gali ka ladka = cap+kurta, raja = mukut+pagdi,
+  sipahi = armor) aur card mein likh kar dikhao — chup chaap assume
+  mat karo. Design hamesha original, reference character ki copy nahi
+  (baal/topi/kapde apne). Look sheet (6 view: front, 3/4 L/R, side L/R,
+  back) user pass kare tabhi sample/video; design badle to sheet dobara.
 - **Crowd**: extras matter — 3+ characters on screen often, reactors
   lean/laugh/fall in background. A lone character in empty set = fail.

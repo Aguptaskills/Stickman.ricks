@@ -35,6 +35,11 @@ Ya bina install kiye repo kholo aur bolo: "SKILL.md padh kar ditto style
 mein clip banao" ya reference link dekar "isko reverse engineer karke
 aisi video banao".
 
+## Kaise use karein / How to use
+Ready copy-paste prompts [`PROMPT.md`](PROMPT.md) mein hain — ek line
+wala, poora prompt, character look wala, clip aur long video wale,
+Hinglish + English dono. Sirf topic badlo, baaki skill sambhalti hai.
+
 ## Repo structure
 ```
 SKILL.md                        poori skill (agent yahi padhta hai)
