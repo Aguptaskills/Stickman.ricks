@@ -23,8 +23,9 @@
   middle of EVERY shot checked (no hat-only/empty frames).
 - Character: head/body/leg proportions, detailed costume, white unlit
   face, brows visible, palette locked, no size/position drift, no boil.
-  **Face + clothes 3D check** vs reference 0:12/0:38/0:54: head sphere
-  shading, raised bands, torso gradient, shaded hat dome — flat = fail.
+  **TRUE 3D check (sab kuch 3D)**: head/body are real three.js meshes
+  (sphere head, cylinder body, geometry hat/limbs), lit by scene lights,
+  parallax on camera flight — billboard/painted-only volume = fail.
   **Cylindrical body check**: torso shading wraps around a rounded
   cylinder, bands/hem curve like rings; flat board body = fail.
   Hat fully inside canvas (top padding), cap not cut in any still.
@@ -38,6 +39,8 @@
   **Detailed-object check**: no plain colour-filled shape standing bare —
   every background object has construction detail, texture, shading and
   contact shadow (three.js geometry + CanvasTexture, section 6/11.5).
+  **Grass/ground check**: foreground tufts, textured dirt, path/stones;
+  flat plane = fail. Sab kuch reference jaisa, element by element.
 - Captions: 1-2 words, white, y~68%, sync spot-checked.
 - Audio: pauses <=0.45 s, -14 LUFS, peak -2, music under voice, SFX pinned.
 - File plays on phone: light copy sent first, size/specs stated.

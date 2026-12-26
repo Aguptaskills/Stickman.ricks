@@ -14,8 +14,8 @@ Muse — chaaron ditto-style animated comedy explainer videos bana sakte hain.
 ## Pakke niyam (SKILL.md se, yahan sirf yaad-dihani)
 - Reference: https://youtube.com/shorts/R-mWVMM-LAs — style ditto, lekin
   kahani, character, poshaak, jokes, awaaz hamesha original.
-- Engine: **three.js** 3D set + canvas billboard character. Flat image
-  background / slideshow kabhi nahi.
+- Engine: **three.js, sab kuch 3D** — set bhi, character bhi (sphere head,
+  cylinder body, geometry hat/limbs). Billboard/flat image kabhi nahi.
 - Character: bada gol safed chehra (3D shading), cylindrical shareer/kapde,
   lambe patle pair, topi poori canvas ke andar (kati topi = fail).
 - Background objects detailed, grass reference jaisi, sab kuch waisa.

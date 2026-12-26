@@ -2,8 +2,7 @@
 name: stickman-ricks
 description: >-
   Video-making skill for ditto-style animated comedy explainer Shorts and
-  videos (Ricks Clips reference style): code-drawn stick characters with
-  cylindrical 3D-shaded clothes and round white faces inside a detailed
+  videos (Ricks Clips reference style): true 3D stick characters (sphere head, cylindrical body) inside a detailed
   three.js 3D set, continuous camera flight with roll drift, warm-vs-cool
   lighting, detailed background objects and grass, 1-2 word captions,
   measured script beat formula. Use when the user asks to make such a
@@ -402,18 +401,20 @@ parallax — sab three.js scene mein banta hai; character usi scene ke andar
 - **Set**: three.js geometry (Box/Cylinder/Cone/Sphere/Plane) with
   painted `CanvasTexture`s (3-5 tones), ink-outline edges, fog for depth,
   foreground/mid/background layers at real z-depths for parallax.
-- **Characters**: drawn on 2D canvas each pose/expression ->
-  `THREE.CanvasTexture` on a plane billboard that always faces camera
-  (lookAt camera, y-locked), unlit material (`MeshBasicMaterial`) so the
-  white face never tints; blob contact shadow mesh + real cast shadow.
-  **3D look of face + clothes is painted into the canvas drawing**
-  (reference 0:12 / 0:38 / 0:54): head sphere shading (white centre,
-  lavender crescent side shade, bottom-heavy outline), costume volume
-  (torso side gradient, raised bands with highlight+shadow edges, folds,
-  buckle/emblem highlights, puffy sleeves, shaded hat dome + brim
-  shadow). Where a part must turn in space (hat, emblem, prop), use real
-  three.js geometry (sphere/cone/torus) with the same palette. Flat
-  single-colour face or clothes in a still = QA fail.
+- **Characters are TRUE 3D meshes — sab kuch 3D (user, 2026-12-26:
+  "abhi bhi body aur head 3d nahi hua, maine kaha ki sab 3d rakho")**.
+  Painted-shading billboards are NOT accepted. Build in three.js:
+  head = sphere (slightly wider than tall, white material, face features
+  as small geometry/texture on the sphere front: brows, eyes, mouth
+  swap by expression), hat = dome/cone geometry + brim disc,
+  body = cylinder/lathe trapezoid with costume texture + raised band
+  rings, belt + buckle, emblem disc, sleeves = tapered cylinders,
+  arms/legs = thin cylinders with sphere joints, hands = spheres,
+  shoes = flattened spheres. Lit by scene lights like the set (face
+  stays near-white via material/emissive balance), real cast + contact
+  shadows. Character turns/moves in 3D space; camera flight shows real
+  parallax on head/body. Flat billboard character or painted-only
+  volume = QA fail.
 - **Lighting**: `HemisphereLight` (warm sky / brown ground) +
   `DirectionalLight` warm key with shadow camera fitted to set +
   cool directional fill + `PointLight`s for fire/lamps/torches with
@@ -450,8 +451,9 @@ parallax — sab three.js scene mein banta hai; character usi scene ke andar
   middle of EVERY shot checked (no hat-only/empty frames).
 - Character: head/body/leg proportions, detailed costume, white unlit
   face, brows visible, palette locked, no size/position drift, no boil.
-  **Face + clothes 3D check** vs reference 0:12/0:38/0:54: head sphere
-  shading, raised bands, torso gradient, shaded hat dome — flat = fail.
+  **TRUE 3D check (sab kuch 3D)**: head/body are real three.js meshes
+  (sphere head, cylinder body, geometry hat/limbs), lit by scene lights,
+  parallax on camera flight — billboard/painted-only volume = fail.
   **Cylindrical body check**: torso shading wraps around a rounded
   cylinder, bands/hem curve like rings; flat board body = fail.
   Hat fully inside canvas (top padding), cap not cut in any still.
