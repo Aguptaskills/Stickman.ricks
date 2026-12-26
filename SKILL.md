@@ -241,6 +241,15 @@ Proportions of total character height: **head ~25%, body ~30%, legs
   settle 8-10 f; eyes open 1 f before gesture; other characters react
   6-9 f later, background chain reactions staggered. Pose pop-then-settle
   (1 f snap, 6-8 f spring). No breathing loops, no beat-pulse jitter.
+- **No floating objects — koi cheez hawa mein nahi (user, 2026-12-26:
+  "koi bhi cheez hawa me na aaye jaise ball throw karne se pehle hawa me
+  thi")**: every prop is held in a hand, resting on ground/table, hanging
+  from a visible support, or in a real thrown arc that STARTS from the
+  thrower's hand with wind-up, gravity curve and landing/bounce. Ball
+  appears in bowler's hand first, then release -> arc -> bounce/hit.
+  Feet stay grounded (contact shadow), flags on poles/ropes, lamps on
+  posts/hooks, signs on walls. Floating prop, mid-air spawn, or object
+  without support/contact = QA fail, check every still.
 - **Crowd**: extras matter — 3+ characters on screen often, reactors
   lean/laugh/fall in background. A lone character in empty set = fail.
 
@@ -475,6 +484,8 @@ parallax — sab three.js scene mein banta hai; character usi scene ke andar
   **Detailed-object check**: no plain colour-filled shape standing bare —
   every background object has construction detail, texture, shading and
   contact shadow (three.js geometry + CanvasTexture, section 6/11.5).
+  **Floating check**: koi cheez hawa mein nahi — prop haath mein,
+  zameen/table par, support se latki, ya haath se phenki gayi arc mein.
   **Grass/ground check**: foreground tufts, textured dirt, path/stones;
   flat plane = fail. Sab kuch reference jaisa, element by element.
 - Captions: 1-2 words, white, y~68%, sync spot-checked.

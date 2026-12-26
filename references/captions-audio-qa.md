@@ -39,6 +39,8 @@
   **Detailed-object check**: no plain colour-filled shape standing bare —
   every background object has construction detail, texture, shading and
   contact shadow (three.js geometry + CanvasTexture, section 6/11.5).
+  **Floating check**: koi cheez hawa mein nahi — prop haath mein,
+  zameen/table par, support se latki, ya haath se phenki gayi arc mein.
   **Grass/ground check**: foreground tufts, textured dirt, path/stones;
   flat plane = fail. Sab kuch reference jaisa, element by element.
 - Captions: 1-2 words, white, y~68%, sync spot-checked.
